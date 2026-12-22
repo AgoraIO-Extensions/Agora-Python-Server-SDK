@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import hashlib
+from re import A
 import ssl
 import zipfile
 import site
@@ -153,16 +154,19 @@ def _check_download_and_extract_sdk():
     #date: 20261124 update rtc sdk to 4433 , to fix a bug in some case the video decoder will crash
     linux_sdk="https://download.agora.io/sdk/release/agora_rtc_sdk.v4.4.33.3_29118_SERVER_20261124_1102_ubuntu14_04_5_1403129_external-20251021_1427-3a.zip"
      
-    
+    arm_sdk = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.174-20260601_142442-1144588.zip"
+  
+    #date: 20261222: update stk ,fix area code and profile can not take effect in initialization, and add new api to set downlinkbandwidth
+    linux_sdk="https://download.agora.io/sdk/release/agora_rtc_sdk.v4.4.33.5_29326_SERVER_20261221_1056_ubuntu14_04_5_1443890_external-20260824_1848-3a.zip"
+    arm_sdk="https://download.agora.io/sdk/release/agora_rtc_sdk_aarch64-linux-gnu-v4.4.33.5_1439632_SERVER_20261218_160217-1439632.zip"
+
+
           
     linux_libfile_path = os.path.join(sdk_library_dir, "libagora_rtc_sdk.so")
     mac_libfile_path = os.path.join(sdk_library_dir, "libAgoraRtcKit.dylib")
-    linux_md5 = "e89043f0db667c207d9308d3515a67ed"
-    mac_md5 = "f63e8af2047a53643a1ceb0a4b24b802"
-
-    #rtc_md5 = "7031dd10d1681cd88fd89d68c5b54282"
+    
+    
     url = linux_sdk
-    rtc_md5 = linux_md5
     rtc_libfile_path = linux_libfile_path
     if sys.platform == 'darwin':
         #url = "https://download.agora.io/sdk/release/agora_rtc_sdk_mac_rel.v4.4.30_22472_FULL_20241024_1224_398653.zip"
@@ -175,8 +179,8 @@ def _check_download_and_extract_sdk():
         url = mac_sdk
 
         rtc_libfile_path = mac_libfile_path
-        #rtc_md5 = "ca3ca14f9e2b7d97eb2594d1f32dab9f"
-        rtc_md5 = mac_md5
+       
+        
     if arch == "aarch64" and sys.platform == 'linux':
         #url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.31-20250307_175457-603878.zip"
         #url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32-20250425_150503-675674.zip"
@@ -184,20 +188,9 @@ def _check_download_and_extract_sdk():
         #url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32-20251009_145437-921455_20251023_1538.zip"
         #url = "https://download.agora.io/sdk/release/agora_rtc_sdk_aarch64-linux-gnu-v4.4.32.163_27411_SERVER_20260211_103529-1009669.zip"
         #url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.170-20260506_202000-1105399.zip"
-        url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.174-20260601_142442-1144588.zip"
+        url = arm_sdk
         
-        
-          
-        rtc_md5 = "5c002f25d2b381e353082da4f835b4f2"
-
     '''
-    is_file_exist = os.path.exists(rtc_libfile_path)
-    if is_file_exist:
-        md5_value = get_file_md5(rtc_libfile_path)
-    else:
-        md5_value = ""
-    if md5_value == rtc_md5:
-        return
     '''
     is_file_exist = os.path.exists(rtc_libfile_path)
     version_url = _get_url_from_version_file(os.path.join(sdk_root_dir, "version.txt"))

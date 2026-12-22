@@ -102,7 +102,14 @@ class CustomInstallCommand(install):
 
         #date: 20261124 update rtc sdk to 4433 , to fix a bug in some case the video decoder will crash
         url="https://download.agora.io/sdk/release/agora_rtc_sdk.v4.4.33.3_29118_SERVER_20261124_1102_ubuntu14_04_5_1403129_external-20251021_1427-3a.zip"
-       
+
+        arm_sdk = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.174-20260601_142442-1144588.zip"
+
+        #date: 20261222: update stk ,fix area code and profile can not take effect in initialization, and add new api to set downlinkbandwidth
+        url="https://download.agora.io/sdk/release/agora_rtc_sdk.v4.4.33.5_29326_SERVER_20261221_1056_ubuntu14_04_5_1443890_external-20260824_1848-3a.zip"
+        arm_sdk="https://download.agora.io/sdk/release/agora_rtc_sdk_aarch64-linux-gnu-v4.4.33.5_1439632_SERVER_20261218_160217-1439632.zip"
+
+        
        
         if sys.platform == 'darwin':
             url = mac_sdk
@@ -112,6 +119,7 @@ class CustomInstallCommand(install):
             #url = "https://download.agora.io/sdk/release/agora_rtc_sdk_aarch64-linux-gnu-v4.4.32.163_27411_SERVER_20260211_103529-1009669.zip"
             #url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.170-20260506_202000-1105399.zip"
             url = "https://download.agora.io/sdk/release/Agora-RTC-aarch64-linux-gnu-v4.4.32.174-20260601_142442-1144588.zip"
+            url = arm_sdk
         
         
               
@@ -138,7 +146,7 @@ class CustomInstallCommand(install):
 
 setup(
     name='agora_python_server_sdk',
-    version='2.4.11',
+    version='2.4.12',
     description='A Python SDK for Agora Server',
     long_description=open('README.md').read(),
     long_description_content_type='text/markdown',

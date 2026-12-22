@@ -59,6 +59,10 @@ agora_rtc_conn_renew_token = agora_lib.agora_rtc_conn_renew_token
 agora_rtc_conn_renew_token.restype = AGORA_API_C_INT
 agora_rtc_conn_renew_token.argtypes = [AGORA_HANDLE, ctypes.c_char_p]
 
+agora_rtc_conn_set_local_downlink_bandwidth = agora_lib.agora_rtc_conn_set_local_downlink_bandwidth
+agora_rtc_conn_set_local_downlink_bandwidth.restype = AGORA_API_C_INT
+agora_rtc_conn_set_local_downlink_bandwidth.argtypes = [AGORA_HANDLE, ctypes.c_int]
+
 #AGORA_API_C_INT agora_rtc_conn_enable_encryption(AGORA_HANDLE agora_rtc_conn, int enabled, const encryption_config* config);
 
 agora_rtc_conn_enable_encryption = agora_lib.agora_rtc_conn_enable_encryption
@@ -192,6 +196,21 @@ class RTCConnection:
     def renew_token(self, token) -> int:
         ret = agora_rtc_conn_renew_token(self.conn_handle, token.encode('utf-8'))
         return ret
+
+    def set_local_downlink_bandwidth(self, bandwidth_kbps: int) -> int:
+        """Set the total downlink bandwidth to adjust remote publishers' bitrates.
+
+        This method takes effect only when the local user is a broadcaster.
+
+        Args:
+            bandwidth_kbps (int): Total downlink bandwidth in kbps, in the range
+                [0, 65535]. A value of 0 restores the measured downlink bandwidth.
+
+        Returns:
+            int: 0 on success, or a negative error code on failure.
+        """
+        bandwidth_bps = bandwidth_kbps * 1000
+        return agora_rtc_conn_set_local_downlink_bandwidth(self.conn_handle, bandwidth_bps)
 
     #
     def register_observer(self, conn_observer: IRTCConnectionObserver) -> int:
@@ -667,4 +686,3 @@ class RTCConnection:
         sid = agora_rtc_conn_get_sid(self.conn_handle)
         return sid.decode() if sid else ""
         pass
-    

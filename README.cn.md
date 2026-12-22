@@ -82,6 +82,14 @@ conclusion: the diff is not stable, but seems to less than 200ms.
 
 # 更新日志
 
+## 2026.12.22 Release Version 2.4.12
+
+- **新增功能**:
+  - 新增 `RTCConnection.set_local_downlink_bandwidth(bandwidth_kbps)` 接口，支持手动设置总下行带宽，以调整远端发布者的发送码率。参数单位为 kbps，有效范围为 [0, 65535]；设置为 0 时恢复使用实测下行带宽。该接口仅在本地用户为主播时生效。
+
+- **修复**:
+  - 更新 RTC SDK，修复初始化时 `area_code` 和 `channel_profile` 配置不生效的问题。
+
 ## 2026.11.24 Release Version 2.4.11
 - **改进**:
   - 修改 `更新rtc` 修改某些情况下（非常极限）编码器会crash的问题

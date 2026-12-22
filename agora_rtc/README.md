@@ -50,6 +50,14 @@ python agora_rtc/examples/example_audio_pcm_send.py --appId=xxx --channelId=xxx 
 
 # Release Note
 
+## 2026.12.22 Release Version 2.4.12
+
+- **New Features**:
+  - Added `RTCConnection.set_local_downlink_bandwidth(bandwidth_kbps)` to manually set the total downlink bandwidth in kbps and adjust remote publishers' sending bitrates. Valid range: [0, 65535]; 0 restores the measured downlink bandwidth. Takes effect only when the local user is a broadcaster.
+
+- **Bugfixes**:
+  - Updated the RTC SDK to fix an issue where `area_code` and `channel_profile` settings were not applied during initialization.
+
 ## 2026.10.21 Release Version 2.4.10
 - **Update**:
   - Update `SimulcastStreamConfig` unit of bitrate to kbps
